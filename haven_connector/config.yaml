@@ -43,4 +43,4 @@ schema:
     - str
   core_logs: bool
   host_temperature_entity: str?
-image: ghcr.io/homeplatform/haven-connector
+image: ghcr.io/ch4rg3d/haven-connector-pilot

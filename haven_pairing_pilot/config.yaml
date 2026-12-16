@@ -1,0 +1,40 @@
+name: Haven Connector - Pairing Pilot
+version: "0.1.1-pilot.1"
+slug: haven_pairing_pilot
+description: Isolated staging connector for one-time-code enrollment on a fresh Home Assistant OS installation.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: manual
+init: false
+ingress: true
+ingress_port: 8099
+backup_exclude:
+  - installation.key
+  - installation.json
+  - installation.json.tmp
+  - "pair-*"
+  - "pair-*/**"
+homeassistant_api: true
+hassio_api: true
+hassio_role: homeassistant
+map:
+  - type: ssl
+    read_only: true
+options:
+  endpoint: ""
+  thing: ""
+  certificate: haven-device.crt
+  private_key: haven-device.key
+  entities: []
+  core_logs: false
+schema:
+  endpoint: str
+  thing: str
+  certificate: str
+  private_key: str
+  entities:
+    - str
+  core_logs: bool
+image: ghcr.io/ch4rg3d/haven-connector-pilot

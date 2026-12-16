@@ -1,0 +1,46 @@
+name: Haven Connector
+version: "1.0.0"
+slug: haven_connector
+description: Connect a Home Assistant OS installation to Haven.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+watchdog: "http://[HOST]:8097/health"
+homeassistant_api: true
+hassio_api: true
+hassio_role: homeassistant
+map:
+  - type: ssl
+    read_only: true
+options:
+  endpoint: ""
+  thing: ""
+  certificate: haven-device.crt
+  private_key: haven-device.key
+  entities: []
+  controlled_lights: []
+  control_inventory: false
+  frame_power_sources: []
+  frame_art_mode_sources: []
+  core_logs: true
+  host_temperature_entity: ""
+schema:
+  endpoint: str
+  thing: str
+  certificate: str
+  private_key: str
+  entities:
+    - str
+  controlled_lights:
+    - str
+  control_inventory: bool
+  frame_power_sources:
+    - str
+  frame_art_mode_sources:
+    - str
+  core_logs: bool
+  host_temperature_entity: str?
+image: ghcr.io/homeplatform/haven-connector

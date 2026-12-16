@@ -1,5 +1,5 @@
 name: Haven Connector
-version: "1.0.0"
+version: "1.0.1"
 slug: haven_connector
 description: Connect a Home Assistant OS installation to Haven.
 arch:

@@ -1,5 +1,5 @@
 name: Haven Connector - Pairing Pilot
-version: "0.1.1-pilot.1"
+version: "0.1.1-pilot.2"
 slug: haven_pairing_pilot
 description: Isolated staging connector for one-time-code enrollment on a fresh Home Assistant OS installation.
 arch:

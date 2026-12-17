@@ -1,13 +1,6 @@
-name: Haven Connector - Pairing Pilot
-version: "0.1.1-pilot.4"
+name: Haven Connector (validation)
+version: "1.1.0"
 slug: haven_pairing_pilot
-description: Isolated staging connector for direct Haven registration on a fresh Home Assistant OS installation.
-arch:
-  - amd64
-  - aarch64
-startup: application
-boot: manual
-init: false
 ingress: true
 ingress_port: 8099
 backup_exclude:
@@ -18,6 +11,14 @@ backup_exclude:
   - installation.json.tmp
   - "pair-*"
   - "pair-*/**"
+description: Validate the regular Haven Connector image while preserving the existing test registration.
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+watchdog: "http://[HOST]:8097/health"
 homeassistant_api: true
 hassio_api: true
 hassio_role: homeassistant
@@ -25,18 +26,33 @@ map:
   - type: ssl
     read_only: true
 options:
+  display_name: ""
   endpoint: ""
   thing: ""
   certificate: haven-device.crt
   private_key: haven-device.key
   entities: []
+  controlled_lights: []
+  control_inventory: false
+  frame_power_sources: []
+  frame_art_mode_sources: []
   core_logs: false
+  host_temperature_entity: ""
 schema:
+  display_name: str?
   endpoint: str
   thing: str
   certificate: str
   private_key: str
   entities:
     - str
+  controlled_lights:
+    - str
+  control_inventory: bool
+  frame_power_sources:
+    - str
+  frame_art_mode_sources:
+    - str
   core_logs: bool
+  host_temperature_entity: str?
 image: ghcr.io/ch4rg3d/haven-connector-pilot

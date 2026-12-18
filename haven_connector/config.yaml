@@ -1,6 +1,16 @@
 name: Haven Connector
-version: "1.0.1"
+version: "1.1.1"
 slug: haven_connector
+ingress: true
+ingress_port: 8099
+backup_exclude:
+  - registration.json
+  - registration.json.tmp
+  - installation.key
+  - installation.json
+  - installation.json.tmp
+  - "pair-*"
+  - "pair-*/**"
 description: Connect a Home Assistant OS installation to Haven.
 arch:
   - amd64
@@ -16,6 +26,7 @@ map:
   - type: ssl
     read_only: true
 options:
+  display_name: ""
   endpoint: ""
   thing: ""
   certificate: haven-device.crt
@@ -28,6 +39,7 @@ options:
   core_logs: true
   host_temperature_entity: ""
 schema:
+  display_name: str?
   endpoint: str
   thing: str
   certificate: str

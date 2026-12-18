@@ -1,5 +1,5 @@
 name: Haven Connector (validation)
-version: "1.1.0"
+version: "1.1.1"
 slug: haven_pairing_pilot
 ingress: true
 ingress_port: 8099

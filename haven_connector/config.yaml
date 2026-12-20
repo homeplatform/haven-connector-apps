@@ -1,5 +1,5 @@
 name: Haven Connector
-version: "1.1.2"
+version: "1.1.8"
 slug: haven_connector
 ingress: true
 ingress_port: 8099
@@ -11,6 +11,8 @@ backup_exclude:
   - installation.json.tmp
   - "pair-*"
   - "pair-*/**"
+  - "automation-private"
+  - "automation-private/**"
 description: Connect a Home Assistant OS installation to Haven.
 arch:
   - amd64
@@ -38,6 +40,10 @@ options:
   frame_art_mode_sources: []
   core_logs: true
   host_temperature_entity: ""
+  automation_protocol: false
+  automation_managed_enabled: false
+  automation_existing_edit_enabled: false
+  automation_home_scope: ""
 schema:
   display_name: str?
   endpoint: str
@@ -55,4 +61,8 @@ schema:
     - str
   core_logs: bool
   host_temperature_entity: str?
+  automation_protocol: bool?
+  automation_managed_enabled: bool?
+  automation_existing_edit_enabled: bool?
+  automation_home_scope: str?
 image: ghcr.io/ch4rg3d/haven-connector-pilot

@@ -1,5 +1,5 @@
 name: Haven Connector
-version: "1.1.10"
+version: "1.1.12"
 slug: haven_connector
 ingress: true
 ingress_port: 8099
